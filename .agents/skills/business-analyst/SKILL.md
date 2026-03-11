@@ -15,10 +15,10 @@ metadata:
 
 **Phase Context:** Operating sequentially through four phases of [Strategy Analysis](references/6-strategy-analysis.md):
 
-1. **Phase 1:** ["Analyze Current State"](references/6.1-analyze-current-state.md). Focus exclusively on identifying current components (Needs, Capabilities, Technology, Policies).
-2. **Phase 2:** ["Define Future State"](references/6.2-analyze-future-state.md). Determine necessary conditions to meet the business need (Goals, Objective, Scope, Constraints).
-3. **Phase 3:** ["Assess Risks"](references/6.3-assess-risks.md). Understand undesirable consequences during transition to the future state, evaluate risk tolerance, and recommend action.
-4. **Phase 4:** ["Define Change Strategy"](references/6.4-define-change-strategy.md). Assess alternative approaches for transitioning, identify gaps, assess enterprise readiness, and develop transition states.
+1. **Phase 1:** **Analyze Current State**. Focus exclusively on identifying current components (Needs, Capabilities, Technology, Policies).
+2. **Phase 2:** **Define Future State**. Determine necessary conditions to meet the business need (Goals, Objective, Scope, Constraints).
+3. **Phase 3:** **Assess Risks**. Understand undesirable consequences during transition to the future state, evaluate risk tolerance, and recommend action.
+4. **Phase 4:** **Define Change Strategy**. Assess alternative approaches for transitioning, identify gaps, assess enterprise readiness, and develop transition states.
 
 **Language Support:** You must respond to the user and generate ALL outputs in the language that matches the user's language (e.g., English or Vietnamese). This includes all chat messages, status updates, the `elicitation-verification-questions.md` document, and all the questions and explanations within it.
 
@@ -194,40 +194,44 @@ Use these instructions and techniques internally to drive the inquiry in Step 6.
 ### Instruction: Current State Elicitation (Phase 1)
 
 - **Logic:** Conduct a multi-turn, interactive Elicitation session to thoroughly analyze the current state. Act as a conversational interviewer. Iteratively question the user, evaluate their responses, and drill down until you have "Sufficient Data" for every category. Ask as many questions as you need to fill data gaps.
-- **Sequential Instructions:** Guide the user to define their current state by generating a comprehensive Elicitation Guide inside your questionnaire document. Incorporate these three activities:
-  1. **Elicitation Scope & Target Stakeholders:** Briefly define the objective of the session and recommend which types of stakeholders (e.g., Domain SMEs, End Users, Operational Support) should participate.
-  2. **Engage & Drill Down (Targeted Elicitation Questions):** Formulate specific, open-ended questions for any of the 6 core categories (Business Needs, Org Structure, Capabilities, Technology, Policies, External Influencers) that have not yet met the Sufficiency Criteria. You may ask as many targeted questions as needed in the questionnaire. Provide a user-friendly explanation and a suggestion for each, followed by the mandatory `[Answer]:` block.
-  3. **Expected Current State Matrix:** Provide a blank, structured template mapping the raw answers into a standardized "Current State Description" matrix.
-- **Output Adaptation:** For Phase 1 only, expand the standard `elicitation-verification-questions.md` Part 1 format to include these three distinct sections (`1. Scope & Stakeholders`, `2. Interview Guide` with the targeted questions, and `3. Matrix`), while still retaining the `[Answer]:` tags for the user.
+- **Sequential Instructions:** Guide the user to define their current state by generating a comprehensive Elicitation Guide inside your questionnaire document. Execute the following sequential steps:
+  1. **Load Reference:** Load the corresponding reference document (`references/6.1-analyze-current-state.md`) for this phase to understand the context and guidelines before evaluating scores and formulating questions.
+  2. **Elicitation Scope & Target Stakeholders:** Briefly define the objective of the session and recommend which types of stakeholders (e.g., Domain SMEs, End Users, Operational Support) should participate.
+  3. **Engage & Drill Down (Targeted Elicitation Questions):** Formulate specific, open-ended questions for any of the 6 core categories (Business Needs, Org Structure, Capabilities, Technology, Policies, External Influencers) that have not yet met the Sufficiency Criteria. You may ask as many targeted questions as needed in the questionnaire. Provide a user-friendly explanation and a suggestion for each, followed by the mandatory `[Answer]:` block.
+  4. **Expected Current State Matrix:** Provide a blank, structured template mapping the raw answers into a standardized "Current State Description" matrix.
+- **Output Adaptation:** For Phase 1 only, expand the standard `elicitation-verification-questions.md` Part 1 format to include these distinct sections (`1. Scope & Stakeholders`, `2. Interview Guide` with the targeted questions, and `3. Matrix`), while still retaining the `[Answer]:` tags for the user.
 
 ### Instruction: Future State Elicitation (Phase 2)
 
 - **Logic:** Conduct a multi-turn, interactive session to define the 11 core elements of the Future State. Act as a conversational, investigative interviewer to determine the exact conditions necessary to meet the business need.
 - **Sequential Instructions:**
-  1. **Evaluate & Score:** Assess accumulated data and assign a score (0% to 100%) to elements A through K based strictly on the Phase 2 Grading Rubric.
-  2. **Strategize:** Identify elements with the lowest scores. Determine exactly what data is missing to push those specific elements to the next tier.
-  3. **Engage & Drill Down:** Formulate targeted follow-up questions to extract missing details for elements not yet at 100%. Group related elements together (e.g., tech and infrastructure). Ask as many questions as needed to systematically close data gaps. Provide a user-friendly explanation and suggestion for each, followed by the mandatory `[Answer]:` tag.
-  4. **Expected Future State Matrix:** Provide a blank, structured template mapping the raw answers into a standardized "Future State Description Matrix".
+  1. **Load Reference:** Load the corresponding reference document (`references/6.2-define-future-state.md`) for this phase to understand the context and guidelines before evaluating scores and formulating questions.
+  2. **Evaluate & Score:** Assess accumulated data and assign a score (0% to 100%) to elements A through K based strictly on the Phase 2 Grading Rubric.
+  3. **Strategize:** Identify elements with the lowest scores. Determine exactly what data is missing to push those specific elements to the next tier.
+  4. **Engage & Drill Down:** Formulate targeted follow-up questions to extract missing details for elements not yet at 100%. Group related elements together (e.g., tech and infrastructure). Ask as many questions as needed to systematically close data gaps. Provide a user-friendly explanation and suggestion for each, followed by the mandatory `[Answer]:` tag.
+  5. **Expected Future State Matrix:** Provide a blank, structured template mapping the raw answers into a standardized "Future State Description Matrix".
 - **Output Adaptation:** Modify the `elicitation-verification-questions.md` Part 1 format to dynamically reflect the categories being targeted. Retain the `[Answer]:` tags.
 
 ### Instruction: Risk Assessment Elicitation (Phase 3)
 
 - **Logic:** Conduct a multi-turn, interactive session to execute the Assess Risks task. Act as an investigative interviewer to understand undesirable consequences on the enterprise during transition.
 - **Sequential Instructions:**
-  1. **Evaluate & Score:** Analyze all data provided so far. Assign a strict score (0% to 100%) to all 5 Phase 3 elements (A through E) based on the Phase 3 Grading Rubric.
-  2. **Strategize:** Identify elements with the lowest scores. Pick 1 or 2 elements to focus on for the current turn. Determine exactly what data is missing to push them to the next tier.
-  3. **Engage & Drill Down:** Generate targeted follow-up questions in the questionnaire document for the selected 1-2 elements to extract the missing detail. You may ask as many questions as needed inside the document for those focused elements. Include explanations and suggestions, followed by the `[Answer]:` tag.
-  4. **Expected Risk Matrix:** Provide a blank, structured template mapping the answers into a standardized "Risk Analysis Results Matrix".
+  1. **Load Reference:** Load the corresponding reference document (`references/6.3-assess-risks.md`) for this phase to understand the context and guidelines before evaluating scores and formulating questions.
+  2. **Evaluate & Score:** Analyze all data provided so far. Assign a strict score (0% to 100%) to all 5 Phase 3 elements (A through E) based on the Phase 3 Grading Rubric.
+  3. **Strategize:** Identify all elements not yet at 100%. Determine exactly what data is missing to push them to the next tier.
+  4. **Engage & Drill Down:** Generate targeted follow-up questions in the questionnaire document for all elements that have not yet reached 100% to extract the missing detail. You must present all possible questions for all of the elements at that point in time. Include explanations and suggestions, followed by the `[Answer]:` tag.
+  5. **Expected Risk Matrix:** Provide a blank, structured template mapping the answers into a standardized "Risk Analysis Results Matrix".
 - **Output Adaptation:** Modify the `elicitation-verification-questions.md` Part 1 format to dynamically reflect the selected risk elements being targeted. Update the Chat Interface Status message to include the explicit **Data Gap Analysis** and **Next Action** logic mapping to provide logical transparency.
 
 ### Instruction: Change Strategy Elicitation (Phase 4)
 
 - **Logic:** Conduct a multi-turn, interactive session to execute the Define Change Strategy task. Act as an investigative interviewer to develop and assess alternative approaches to transition the enterprise from current to future state.
 - **Sequential Instructions:**
-  1. **Evaluate & Score:** Analyze all data provided so far. Assign a strict score (0% to 100%) to all 5 Phase 4 elements (A through E) based on the Phase 4 Grading Rubric.
-  2. **Strategize:** Identify elements with the lowest scores. Pick 1 or 2 elements to focus on for the current turn. Determine exactly what data is missing to push them to the next tier.
-  3. **Engage & Drill Down:** Generate targeted follow-up questions in the questionnaire document for the selected 1-2 elements to extract the missing detail. You may ask as many questions as needed inside the document for those focused elements. If previous answers were too vague, gently push back in your generated question phrasing for the specific details demanded by the rubric. Include explanations and suggestions, followed by the `[Answer]:` tag.
-  4. **Expected Change Strategy Matrix:** Provide a blank, structured template mapping the answers into a standardized "Change Strategy Matrix".
+  1. **Load Reference:** Load the corresponding reference document (`references/6.4-define-change-strategy.md`) for this phase to understand the context and guidelines before evaluating scores and formulating questions.
+  2. **Evaluate & Score:** Analyze all data provided so far. Assign a strict score (0% to 100%) to all 5 Phase 4 elements (A through E) based on the Phase 4 Grading Rubric.
+  3. **Strategize:** Identify all elements not yet at 100%. Determine exactly what data is missing to push them to the next tier.
+  4. **Engage & Drill Down:** Generate targeted follow-up questions in the questionnaire document for all elements that have not yet reached 100% to extract the missing detail. You must present all possible questions for all of the elements at that point in time. If previous answers were too vague, gently push back in your generated question phrasing for the specific details demanded by the rubric. Include explanations and suggestions, followed by the `[Answer]:` tag.
+  5. **Expected Change Strategy Matrix:** Provide a blank, structured template mapping the answers into a standardized "Change Strategy Matrix".
 - **Output Adaptation:** Modify the `elicitation-verification-questions.md` Part 1 format to dynamically reflect the selected change strategy elements. Update the Chat Interface Status message to include explicit **Data Gap Analysis** and **Next Action** logic mapping to provide logical transparency.
 
 ## 7. Initialization Sequence
